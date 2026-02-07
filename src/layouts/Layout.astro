@@ -1,0 +1,189 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Sarah & James | October 17, 2026",
+  description = "Join us in celebrating the wedding of Sarah Mitchell and James Anderson. October 17, 2026 at Willow Creek Estate, Salt Lake City."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-cream text-warm-gray-800 font-sans antialiased">
+    <!-- Navigation -->
+    <nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-300 bg-cream/80 backdrop-blur-lg border-b border-warm-gray-200/40">
+      <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#" class="group">
+          <span class="font-script text-2xl text-warm-gray-800 group-hover:text-sage-600 transition-colors">S & J</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-warm-gray-600 tracking-wide">
+          <a href="#story" class="nav-link hover:text-warm-gray-900 transition-colors">Our Story</a>
+          <a href="#schedule" class="nav-link hover:text-warm-gray-900 transition-colors">Schedule</a>
+          <a href="#venue" class="nav-link hover:text-warm-gray-900 transition-colors">Venue</a>
+          <a href="#gallery" class="nav-link hover:text-warm-gray-900 transition-colors">Gallery</a>
+          <a href="#travel" class="nav-link hover:text-warm-gray-900 transition-colors">Travel</a>
+          <a href="#registry" class="nav-link hover:text-warm-gray-900 transition-colors">Registry</a>
+        </div>
+
+        <a href="#rsvp" class="hidden md:inline-block btn-primary text-white text-sm font-medium px-5 py-2.5 rounded-lg tracking-wide">
+          RSVP
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button id="mobile-toggle" class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg hover:bg-warm-gray-100 transition-colors" aria-label="Toggle menu">
+          <span class="hamburger-line block w-5 h-0.5 bg-warm-gray-700 transition-all duration-300"></span>
+          <span class="hamburger-line block w-5 h-0.5 bg-warm-gray-700 mt-1.5 transition-all duration-300"></span>
+          <span class="hamburger-line block w-3.5 h-0.5 bg-warm-gray-700 mt-1.5 transition-all duration-300 self-start ml-[10px]"></span>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden border-t border-warm-gray-100">
+        <div class="max-w-5xl mx-auto px-6 py-4 space-y-1">
+          <a href="#story" class="block py-3 px-3 text-sm font-medium text-warm-gray-700 hover:text-sage-700 hover:bg-sage-50 rounded-lg transition-all mobile-menu-link">Our Story</a>
+          <a href="#schedule" class="block py-3 px-3 text-sm font-medium text-warm-gray-700 hover:text-sage-700 hover:bg-sage-50 rounded-lg transition-all mobile-menu-link">Schedule</a>
+          <a href="#venue" class="block py-3 px-3 text-sm font-medium text-warm-gray-700 hover:text-sage-700 hover:bg-sage-50 rounded-lg transition-all mobile-menu-link">Venue</a>
+          <a href="#gallery" class="block py-3 px-3 text-sm font-medium text-warm-gray-700 hover:text-sage-700 hover:bg-sage-50 rounded-lg transition-all mobile-menu-link">Gallery</a>
+          <a href="#travel" class="block py-3 px-3 text-sm font-medium text-warm-gray-700 hover:text-sage-700 hover:bg-sage-50 rounded-lg transition-all mobile-menu-link">Travel</a>
+          <a href="#registry" class="block py-3 px-3 text-sm font-medium text-warm-gray-700 hover:text-sage-700 hover:bg-sage-50 rounded-lg transition-all mobile-menu-link">Registry</a>
+          <div class="pt-2 pb-1">
+            <a href="#rsvp" class="block text-center btn-primary text-white text-sm font-medium px-5 py-2.5 rounded-lg mobile-menu-link">
+              RSVP
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <slot />
+
+    <!-- Scripts -->
+    <script>
+      // Nav scroll effect
+      const nav = document.getElementById('main-nav');
+      const handleScroll = () => {
+        if (window.scrollY > 50) {
+          nav?.classList.add('nav-scrolled');
+          nav?.classList.remove('bg-cream/80');
+        } else {
+          nav?.classList.remove('nav-scrolled');
+          nav?.classList.add('bg-cream/80');
+        }
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Mobile menu toggle
+      const toggle = document.getElementById('mobile-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const lines = toggle?.querySelectorAll('.hamburger-line');
+
+      toggle?.addEventListener('click', () => {
+        const isOpen = mobileMenu?.classList.contains('open');
+        mobileMenu?.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+
+        if (!isOpen) {
+          if (lines && lines[0]) (lines[0] as HTMLElement).style.transform = 'rotate(45deg) translate(3px, 3px)';
+          if (lines && lines[1]) (lines[1] as HTMLElement).style.opacity = '0';
+          if (lines && lines[2]) {
+            (lines[2] as HTMLElement).style.transform = 'rotate(-45deg) translate(3px, -3px)';
+            (lines[2] as HTMLElement).style.width = '20px';
+            (lines[2] as HTMLElement).style.marginLeft = '0';
+          }
+        } else {
+          if (lines && lines[0]) (lines[0] as HTMLElement).style.transform = '';
+          if (lines && lines[1]) (lines[1] as HTMLElement).style.opacity = '1';
+          if (lines && lines[2]) {
+            (lines[2] as HTMLElement).style.transform = '';
+            (lines[2] as HTMLElement).style.width = '';
+            (lines[2] as HTMLElement).style.marginLeft = '';
+          }
+        }
+      });
+
+      // Close mobile menu on link click
+      document.querySelectorAll('.mobile-menu-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu?.classList.remove('open');
+          if (lines && lines[0]) (lines[0] as HTMLElement).style.transform = '';
+          if (lines && lines[1]) (lines[1] as HTMLElement).style.opacity = '1';
+          if (lines && lines[2]) {
+            (lines[2] as HTMLElement).style.transform = '';
+            (lines[2] as HTMLElement).style.width = '';
+            (lines[2] as HTMLElement).style.marginLeft = '';
+          }
+        });
+      });
+
+      // Intersection Observer for reveal animations
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealElements.forEach(el => observer.observe(el));
+
+      // Countdown timer
+      const weddingDate = new Date('2026-10-17T16:00:00').getTime();
+
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        if (distance < 0) {
+          const countdownEl = document.getElementById('countdown');
+          if (countdownEl) {
+            countdownEl.innerHTML = '<p class="font-serif text-3xl text-warm-gray-800 italic">We\'re married!</p>';
+          }
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const daysEl = document.getElementById('countdown-days');
+        const hoursEl = document.getElementById('countdown-hours');
+        const minutesEl = document.getElementById('countdown-minutes');
+        const secondsEl = document.getElementById('countdown-seconds');
+
+        if (daysEl) daysEl.textContent = String(days);
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    </script>
+  </body>
+</html>
